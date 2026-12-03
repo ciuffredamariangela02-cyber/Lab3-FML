@@ -5,8 +5,8 @@ import pandas as pd
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 from utils.path import DATA_PATH, FIGURE_PATH
 from utils.load_raw_data import load_raw_data
-from src.plot_knn import plot_scaling_regions, plot_role_of_k, accuracy
-from src.knn_functions import knn_predict
+from src.plot_knn import plot_scaling_regions, plot_role_of_k
+from src.knn_functions import knn_predict, accuracy
 from src.scaling import z_score
 
 X_train, X_test, y_train, y_test = load_raw_data(DATA_PATH)
