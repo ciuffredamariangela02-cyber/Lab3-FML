@@ -1,3 +1,17 @@
+# Decision tree pipeline and evaluation beyond accuracy
+#
+# Part 1 (three classes: normal, suspect, pathological)
+# 1. find the root split from scratch (src/tree_function.py) and compare it with scikit-learn;
+# 2. plot a tree of depth 3 (figures/tree_depth3.png);
+# 3. show overfitting: training vs test accuracy as max_depth grows (figures/tree_acc_depth.png).
+#
+# Part 2 (two classes: pathological yes/no)
+# 4. compare a dummy "always normal" model, k-NN and a decision tree with accuracy, precision, recall, F1
+#    (results/tree_results.csv) and the confusion matrix (figures/tree_confusion_matrix.png);
+# 5. change the decision threshold tau and see the precision/recall trade-off (results/tree_tau_results.csv);
+# 6. compare the models with ROC curves and AUC (figures/tree_knn_auc_roc.png).
+
+
 from pathlib import Path
 import matplotlib.pyplot as plt
 import sys
@@ -23,6 +37,7 @@ X_train, X_test, y_train, y_test = load_raw_data(DATA_PATH)
 
 feature_names = pd.read_csv(DATA_PATH / 'X_train.csv').columns.tolist()
 
+# Part 1
 best_j, best_t, best_gain = None, None, -1.0
 _, p = X_train.shape
 for j in range(p):
@@ -41,6 +56,7 @@ plt.savefig(FIGURE_PATH / "tree_depth3.png")
 fig = acc_depth_plot(X_train, y_train, X_test, y_test, depth_min = 1, depth_max = 16)
 fig.savefig(FIGURE_PATH / "tree_acc_depth.png")
 
+# Part 2
 # What if we use a dummy classifier
 yb_train, yb_test = (y_train == 2).astype(int), (y_test == 2).astype(int)
 print(f"pathological: {yb_train.sum()} in training, {yb_test.sum()} in test")

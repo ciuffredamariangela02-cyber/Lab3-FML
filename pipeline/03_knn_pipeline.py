@@ -1,3 +1,11 @@
+# k-NN pipeline (three classes: normal, suspect, pathological)
+#
+# In this script we use the k-NN implemented from scratch (src/knn_functions.py) to:
+# 1. compare raw and standardised features, with two features (Mean, MSTV) and with all 21;
+# 2. plot the decision regions with two features, raw vs standardised (figures/knn_scaling_regions.png);
+# 3. plot how k changes the decision regions, k = 1, 15, 301 (figures/knn_role_of_k.png);
+# 4. choose k on a validation set taken from the training set, and only then test it once.
+
 from pathlib import Path
 import sys
 import numpy as np

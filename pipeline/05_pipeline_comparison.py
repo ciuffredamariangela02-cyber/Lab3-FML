@@ -18,9 +18,6 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 from utils.load_raw_data import load_raw_data
 from utils.path import DATA_PATH, FIGURE_PATH, RESULTS_PATH
 
-MODELS_PATH = RESULTS_PATH / "models"
-MODELS_PATH.mkdir(parents=True, exist_ok=True)
-
 X_train, X_test, y_train, y_test = load_raw_data(DATA_PATH)
 yb_train, yb_test = (y_train == 2).astype(int), (y_test == 2).astype(int)
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
