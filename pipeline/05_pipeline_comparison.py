@@ -22,7 +22,7 @@ X_train, X_test, y_train, y_test = load_raw_data(DATA_PATH)
 yb_train, yb_test = (y_train == 2).astype(int), (y_test == 2).astype(int)
 cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=0)
 
-# 1. How reliable is one estimate? hold-out vs 5-fold CV
+# 1. How reliable is one estimate? F1 on each fold of a 5-fold CV
 tree = DecisionTreeClassifier(max_depth=4, random_state=0)
 f1_folds = cross_val_score(tree, X_train, yb_train, cv=cv, scoring="f1")
 print("tree, F1 on each fold:", f1_folds.round(3))
